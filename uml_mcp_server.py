@@ -578,14 +578,16 @@ def create_sequence_diagram() -> str:
 - 展示从用户发起登录请求到登录成功的完整流程
 """
 
-if __name__ == "__main__":
+def main():
+    """主函数入口"""
     # 初始化并运行服务器
     logger.info("启动UML-MCP服务器")
     try:
-        mcp.settings.host='0.0.0.0'
-        mcp.settings.port=8001
-        mcp.run(transport='sse')
+        mcp.run()
     except Exception as e:
         logger.critical(f"服务器运行出错: {str(e)}", exc_info=True)
     finally:
-        logger.info("服务器已关闭") 
+        logger.info("服务器已关闭")
+
+if __name__ == "__main__":
+    main()
